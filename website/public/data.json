@@ -1,0 +1,1340 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Across 30 WebText documents, the log probability GPT-2 small gives a 20-token segment grew by a mean of 1.345 nats per token from 1 to 5 earlier copies, beyond the change seen with copies of other text (95% interval 1.176 to 1.514).",
+   "display_values": [
+    "30",
+    "20",
+    "1.345",
+    "1",
+    "5",
+    "95%",
+    "1.176",
+    "1.514"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Growth was above 0 in 29 of 30 documents (exact two-sided binomial p 5.8e-8).",
+   "display_values": [
+    "29",
+    "30",
+    "0",
+    "5.8e-8"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The registered target, a 95% interval lower bound above 0.10 nats per token, was met.",
+   "display_values": [
+    "95%",
+    "0.10"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Mean log probability of the segment after 0 to 5 earlier copies of itself: -3.693, -1.322, -0.427, -0.181, -0.097, -0.070; after 0 to 5 copies of other text: -3.693, -3.777, -3.630, -3.714, -3.816, -3.870.",
+   "display_values": [
+    "0",
+    "5",
+    "-3.693",
+    "-1.322",
+    "-0.427",
+    "-0.181",
+    "-0.097",
+    "-0.070",
+    "-3.777",
+    "-3.630",
+    "-3.714",
+    "-3.816",
+    "-3.870"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "At 5 copies the gap over the control is 3.799 nats per token, positive in 30 of 30 documents; the single-copy gap is 2.454 of that.",
+   "display_values": [
+    "5",
+    "3.799",
+    "30",
+    "2.454"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The repeat curve never fell from 1 to 5 copies in any of the 30 documents.",
+   "display_values": [
+    "1",
+    "5",
+    "30"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Greedy decoding ended in a repetition loop in 21 of 30 completions (Wilson 95% 0.521 to 0.833); pure sampling, nucleus p 0.95 and human text each in 0 of 30 (0 to 0.114). The paper's Table 1, with GPT-2 Large and 5,000 texts, reports 73.66%, 0.22%, 0.36% and 0.28%.",
+   "display_values": [
+    "21",
+    "30",
+    "95%",
+    "0.521",
+    "0.833",
+    "0.95",
+    "0",
+    "0.114",
+    "1",
+    "5,000",
+    "73.66%",
+    "0.22%",
+    "0.36%",
+    "0.28%"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A separately written validator passed 48 of 48 checks and rejected 6 of 6 planted corruptions.",
+   "display_values": [
+    "48",
+    "6"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A clean rerun reproduced every document's growth exactly (largest difference 0.0, tolerance 1e-4) and the same tokens for every method in 30 of 30 documents.",
+   "display_values": [
+    "0.0",
+    "1e-4",
+    "30"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "The released generations linked from the paper's repository returned HTTP 404 on 2026-12-05, so the baseline was a fresh run on 20 development documents.",
+   "display_values": [
+    "404",
+    "2026-12-05",
+    "20"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Only GPT-2 small, 20-token human segments, up to 5 copies and 100-token completions were tested; GPT-2 Large, 200-token completions, top-k, beam search, Self-BLEU, Zipf and HUSE are unrun.",
+   "display_values": [
+    "2",
+    "20",
+    "5",
+    "100",
+    "200"
+   ]
+  }
+ ],
+ "case_claim_ids": [
+  "C1",
+  "C2",
+  "C4",
+  "C5",
+  "C7"
+ ],
+ "cohort": {
+  "mean_repeat": [
+   -3.693,
+   -1.322,
+   -0.427,
+   -0.181,
+   -0.096,
+   -0.07
+  ],
+  "mean_control": [
+   -3.693,
+   -3.777,
+   -3.63,
+   -3.714,
+   -3.816,
+   -3.87
+  ],
+  "growth_mean": 1.345,
+  "n": 30
+ },
+ "cases": [
+  {
+   "id": "webtext-test-1000",
+   "opening": "Plans for a major new nuclear power station in",
+   "repeat": [
+    -3.635,
+    -1.143,
+    -0.557,
+    -0.298,
+    -0.117,
+    -0.068
+   ],
+   "control": [
+    -3.635,
+    -3.618,
+    -3.503,
+    -3.561,
+    -3.721,
+    -3.88
+   ],
+   "growth": 1.338,
+   "completions": {
+    "greedy": {
+     "text": ", Scotland.\n\nThe company has been working on a new reactor at the site for more than a decade.\n\nThe company has been working on a new reactor at the site for more than a decade.\n\nThe company has been working on a new reactor at the site for more than a decade.\n\nThe company has been working on a new reactor at the site for more than a decade.\n\nThe company has been working on a new reactor at the site for more than",
+     "repeats": true
+    },
+    "pure": {
+     "text": ", Budeau Chile On 3 January 2012 the UNFCCC signed a contract with National Nuclear Authority to deliver electricity from the industrial-grade, nanotechnology-compliant TON-1 thorium biotite reactor at Nexzcience on the giant Hydrogen Materials, USA. The contract awarded to Nexzcience (nation) and in each case provided for installation account and experience and permit to obtain full facilities and contractors. Lazard replaced the No.5 chimney system at the plant with",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": ".\n\n\nU.S. officials said they want to conduct 25 new testing reactors by 2015 and a further 10 by 2016.\n\n\n\"We want to make sure we have staff that will be prepared to give us feedback and communicate to the Department of Energy to make sure we have the strongest arguments to be right about the legal protections and the statutory retroactive effect of the project,\" Alexander Brandt, Lockheed Martin's head of regulatory reviews, said.\n\n\nFederal officials said there's not a",
+     "repeats": false
+    },
+    "human": {
+     "text": "Plans for a major new nuclear power station in Wales have taken a crucial step forward as UK regulators approved the project.\n\nThe Office for Nuclear Regulation and two other government bodies gave the green light on Thursday for the Japanese reactor design for Horizon Nuclear Power's plant at Wylfa, marking the end of a five-year regulatory process.\n\nDuncan Hawthorne, Horizon's chief executive, said: \"This is a huge milestone for Horizon and a major leap forward for us in bringing",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1001",
+   "opening": "Advani defeated Amir Sarkhosh of Iran 8-2 (19-71, 79-53,",
+   "repeat": [
+    -5.553,
+    -1.244,
+    -0.405,
+    -0.223,
+    -0.079,
+    -0.028
+   ],
+   "control": [
+    -5.553,
+    -4.804,
+    -4.845,
+    -4.956,
+    -5.288,
+    -5.384
+   ],
+   "growth": 1.796,
+   "completions": {
+    "greedy": {
+     "text": " was the first time he won the IBSF World Snooker Championship in a row.\n\nThe IBSF World Snooker Championship is the first time Advani has won the IBSF World Snooker Championship in a row.\n\nAdvani, who is also the chairman of the IBSF World Snooker Championship, said he was delighted to win the IBSF World Snooker Championship.\n\n\"I am very happy to win the IBS",
+     "repeats": false
+    },
+    "pure": {
+     "text": " was the No. 1 contender of the contest after he won the LGS (rampant motor squad championships) case despite having only held practice while competing for the first time.\n\nKatt Souza (LBP) captained Geoyoung Min (BAFONT Plz) to a 16-11 match win over Essien Cyril Musissesi, who will be the first man to win the IBSF of the year and also finished runner-up behind Nat Mao Z",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " was billed as his strongest performance by far and his 120 point win in the IIKTA Daytona 500 event felt significant in all sports and particularly in the sport of pro cycling.\n\nDuterte has long been popular amongst pro cyclists as he seems to be the one with the win on NAA 2016. The fashion heavy frontrunner from Pangasinan, Senator Ramos first won the IMSF World Snooker title on Sunday after winning 14 consecutive bokeh races and 146 mile races in 25",
+     "repeats": false
+    },
+    "human": {
+     "text": "Advani defeated Amir Sarkhosh of Iran 8-2 (19-71, 79-53, 98-23, 69-62, 60-05, 0-134, 75-07, 103-4, 77-13, 67-47) in the final.\n\nOn November 12, Advani had won his 17th world title at the same venue when he won the IBSF World Billiards Championship defeating Mike Russell of England.\n\nREAD | Pank",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1003",
+   "opening": "As a result of the Bush years and a",
+   "repeat": [
+    -4.113,
+    -0.906,
+    -0.799,
+    -0.281,
+    -0.091,
+    -0.042
+   ],
+   "control": [
+    -4.113,
+    -4.219,
+    -4.064,
+    -4.178,
+    -4.227,
+    -4.239
+   ],
+   "growth": 0.884,
+   "completions": {
+    "greedy": {
+     "text": ", and the ability to use the same data in multiple contexts.\n\nThe following example shows how to use the same data in multiple contexts.\n\nimport Data.Text from './data.text'; import Data.Text.Text from './data.text.text'; import Data.Text.Text.Text.Text.Text.Text.Text.Text.Text.Text.Text.Text.Text.Text.Text.Text.Text.Text.Text.Text.",
+     "repeats": false
+    },
+    "pure": {
+     "text": " TV and My TV at any time ($15-$35/state). Update weekly on ABC and national network.\n\nYou can find all the states on our main volume page at the bottom of this page.\n\nLike ABC News on Facebook\n\nFollow us on Twitter\n\nLike On Facebook\n\nSubscribe to our Newsletter About \u2013 Discuss US Politics and Citizens \u2013 Newsletters for NYT, Citizen Science.<|endoftext|>",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " The neural net that develops in human mice determines activity in the dorsal monoamine oscillators and is involved in both the recall task and the contrast task. Consistent with this, of the cerebellar dependent operant stimuli show a decrease in activity in the ongoing post hoc dependable transient VTL. Animals repeatedly evaluate whether they have a reaction, the post hoc distinct responses and have difficulty recognizing objects when reared in the high ventral tegmental area (VTAP) or in the infar",
+     "repeats": false
+    },
+    "human": {
+     "text": "As a result of the Bush years and a neoconservative ideology that disproportionately favored policies curtailing the rights of Muslims domestically and interventionism on the international stage, American Muslims have, for the bulk of the last decade, overwhelmingly affiliated with the Democratic Party. This affiliation came to the forefront in the 2004 Presidential Election when 76% of American Muslims supported John Kerry while only 7% supported President George W. Bush. Having been a historically Republican voting bloc, the political realignment exhibited by American Muslims was so",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1004",
+   "opening": "Fulham have been told they will have to shell",
+   "repeat": [
+    -2.57,
+    -0.988,
+    -0.273,
+    -0.183,
+    -0.067,
+    -0.05
+   ],
+   "control": [
+    -2.57,
+    -2.234,
+    -2.38,
+    -2.525,
+    -2.723,
+    -2.833
+   ],
+   "growth": 1.537,
+   "completions": {
+    "greedy": {
+     "text": ", but the club are understood to be keen on a move for the striker.\n\nThe 27-year-old has been linked with a move to Manchester City, but the Blues have been unable to agree a deal for the striker.\n\nOdemwingie has been linked with a move to Manchester City, but the Blues have been unable to agree a deal for the striker\n\nOdemwingie has been linked with a move to Manchester City, but the Blues have been unable to",
+     "repeats": false
+    },
+    "pure": {
+     "text": " striker Jimmywood, with Southampton skipper Martin Skrtel making his \u00a35m move for Walcott.\n\nAccepting that problems with Neymar's performance against Gerrard bothered his side it is no vented guilty of some serious flaws about what Pannell made of January's friendly with Manchester City.\n\nCalum Chambers worked in possession over the outfield all morning but failed to make the full 50-yard tackle which denied Swansea striker Robin van Persie the best ball-winner of the",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " from Bayern Munich out of last summer's deal.\n\nThe Germany international has many Premier League ambitions this season in his rise to Serie A but they would need summer signings such as Lallana, Moussa Dembele and Adam Lallana to make Lallana the full-back he really is.<|endoftext|>",
+     "repeats": false
+    },
+    "human": {
+     "text": "Fulham have been told they will have to shell out \u00a36m if they want to sign Peter Odemwingie from West Brom, according to the Sun.\n\nThe paper claims that Martin Jol has had a \u00a33m-plus-player exchange offer for the 30 year-old turned down, although the Fulham manager rubbished those reports during Thursday's press conference at Motspur Park. The report also suggests that Odemwingie would be available for \u00a36m",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1005",
+   "opening": "Enlarge this image toggle caption Joe Raedle/Getty Images Joe",
+   "repeat": [
+    -1.005,
+    -1.182,
+    -0.931,
+    -0.817,
+    -0.766,
+    -0.749
+   ],
+   "control": [
+    -1.005,
+    -1.412,
+    -1.276,
+    -1.066,
+    -0.98,
+    -0.95
+   ],
+   "growth": -0.028,
+   "completions": {
+    "greedy": {
+     "text": " Says\n\nTrump: 'Sad' N.Y. Bombing Suspect Gets Quality Medical Care, Lawyer Says\n\nTrump: 'Sad' N.Y. Bombing Suspect Gets Quality Medical Care, Lawyer Says\n\nTrump: 'Sad' N.Y. Bombing Suspect Gets Quality Medical Care, Lawyer Says\n\nTrump: 'Sad' N.Y. Bombing Suspect Gets Quality Medical Care, Lawyer Says\n\nTrump: 'Sad'",
+     "repeats": true
+    },
+    "pure": {
+     "text": " Says<|endoftext|>",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " Says; Impact Report Says Planes Were This Way \u2026 24/11/13 \u2013 Several dozen people were killed and dozens injured when a 9-1-1 plane crashed into the Mediterranean Sea off the Mediterranean coast of Sicily and landed 300 miles off the coast of Italy.\n\nThe plane's engines stopped after the impact and forced it off of the island, landing at its normal altitude of 453.8 miles, after which its propellers shut off, destroying 30 aircraft.\n\nLarge debris was",
+     "repeats": false
+    },
+    "human": {
+     "text": "Enlarge this image toggle caption Joe Raedle/Getty Images Joe Raedle/Getty Images\n\nDonald Trump said at a campaign rally Monday that it's \"sad\" that the suspect in the weekend bombings in New York and New Jersey will receive medical attention and legal representation.\n\nThe GOP presidential nominee told a crowd near Fort Myers, Fla., that it was due to the work of law enforcement that the \"evil thug who planted the bombs\" was caught. Ahmad Khan Rahami was",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1007",
+   "opening": "The boy, who was identified by family as Armando",
+   "repeat": [
+    -3.748,
+    -1.464,
+    -0.349,
+    -0.162,
+    -0.096,
+    -0.074
+   ],
+   "control": [
+    -3.748,
+    -3.863,
+    -3.528,
+    -3.944,
+    -3.972,
+    -3.944
+   ],
+   "growth": 1.472,
+   "completions": {
+    "greedy": {
+     "text": " Palmdale Police Department said.\n\nThe shooting happened at about 2:30 a.m. at the home of the boy's mother, who was in the process of getting a new dog, police said.\n\nThe boy was taken to a hospital with non-life threatening injuries, police said.\n\nThe boy was taken to a hospital with non-life threatening injuries, police said.\n\nThe boy was taken to a hospital with non-life threatening injuries, police said",
+     "repeats": true
+    },
+    "pure": {
+     "text": " Santa Monica Police Department said.\n\nDetectives said the shooting happened on a southbound Boulevard, just east of Rosedale Avenue and several miles north of Wacker Drive.\n\nThe officer fired his pistol while arresting Jay Sherwood, 17. No charges were filed Monday.\n\nSherwood is charged with murder and malicious wounding. Police are trying to determine what led up to this shooting, officials said.\n\nShernington was treated and released from hospital, police said.\n\n",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " Santa Clara County sheriff's department said.\n\nIt happened when the same event happened in September last year when deputies mistakenly made a shot and killed Edgar J. Walker, a 17-year-old boy, inside his Coronado home. The La Quinta district manager said it was their second intentional killing, with parents sometimes causing injuries.\n\nAccording to department records, Trooper and P.G. Strong reported to their supervisor that at 4:49 a.m. Wednesday, someone",
+     "repeats": false
+    },
+    "human": {
+     "text": "The boy, who was identified by family as Armando Garcia, was likely struck by a ricocheted bullet, LASD reports.\n\nThe shooting occurred at approximately 3:47 a.m. in the 38500 block of 10th Street East, according to the sheriff's department. Deputies were checking on a house party when they were reportedly confronted by a pit bull.\n\nAt some point, Garcia came outside to check on the dog, which had bitten a deputy on the",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1008",
+   "opening": "When Leon Smith woke up to someone nuzzling the",
+   "repeat": [
+    -3.534,
+    -1.153,
+    -0.426,
+    -0.205,
+    -0.083,
+    -0.035
+   ],
+   "control": [
+    -3.534,
+    -3.638,
+    -3.44,
+    -3.593,
+    -3.724,
+    -3.81
+   ],
+   "growth": 1.29,
+   "completions": {
+    "greedy": {
+     "text": ".\n\nThe man, who was not named, was found sleeping in a bed with his girlfriend, who was sleeping in the same bed with him.\n\nThe man, who was not named, was found sleeping in a bed with his girlfriend, who was sleeping in the same bed with him\n\nThe man, who was not named, was found sleeping in a bed with his girlfriend, who was sleeping in the same bed with him\n\nThe man, who was not named, was",
+     "repeats": true
+    },
+    "pure": {
+     "text": ".\n\nJudge Woodcock (pictured in Hull) said: 'Anyone who does this to me should 'think hard' about what it's like to have an 8 year old kid staying there with his dream partner.\n\n'After that they passed out and turned out that he was a punter at university. And that was before they had even longed for what they did.'\n\nThe 31-year-old was charged with taking part in a blanket prank in North Yorkshire and northwest",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " \u2014 and he was cheating on him with the ex-girlfriend. The story spread by newspapers around the globe, but generally disappointed lovers that after having sex in bed with their real prey \u2014 dog trainer Michelle Malkin \u2014 this idiot finally deleted his blog, left all his damaged goods in the mess and so set about stirring up a multi-million dollar conspiracy to keep him from even knowing about what she was doing.\n\nGet Daily Updates By subscribing to Truthout's daily newsletter, you'll never miss",
+     "repeats": false
+    },
+    "human": {
+     "text": "When Leon Smith woke up to someone nuzzling the back of his neck, he thought it was his girlfriend, a reasonable assumption that suggests a warm, caring relationship for Mr. Smith. We're glad he's got that, because it will likely make it easier to recover from the no doubt strange experience of turning around to find that he was snuggling in bed not with his girlfriend, but with a fox that had snuck into his house overnight and decided that the bedroom looked like a cozy",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1009",
+   "opening": "The 1990s 1991 In the growing Hooters tradition of",
+   "repeat": [
+    -4.748,
+    -1.111,
+    -0.29,
+    -0.038,
+    -0.019,
+    -0.014
+   ],
+   "control": [
+    -4.748,
+    -5.129,
+    -4.917,
+    -4.912,
+    -5.046,
+    -5.104
+   ],
+   "growth": 1.072,
+   "completions": {
+    "greedy": {
+     "text": "\n\nThe first time I saw the video, I was so excited. I was so excited to see the first video of the new line of the line. I was so excited to see the first video of the new line of the line. I was so excited to see the first video of the new line of the line. I was so excited to see the first video of the new line of the line. I was so excited to see the first video of the new line of the line.",
+     "repeats": true
+    },
+    "pure": {
+     "text": " Learners series\n\nWAD Center, 1 Myrtle avenue Joint School Primary, Spring, Sept 2018\n\nSpank Dr $10-12 prayers nightly\n\nBreak Parters Monthly 11:49 - Present\n\n$10 nights for Chase and Silverstone (OUN)\n\nSenior Health Care Plans Jintwas, NC State-Kalamazoo 7 p.m.\n\n$20 compromise or beer - conference tickets thirsty\n\nDouglas County North Carolina Jintwas by",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " as featured in this article were not approved by the WSJ; the physical texture and shape of the hooters is not sought. Please let us know if any story, photos or music might be completely forbidden.\n\n\nCNN's Obamacare realisation would be a perfect focus for the WSJ. We've never conducted anything to make viewers question what's happening or what everyone's thinking (aka putting their fears to rest). On the other hand, BillCies the WSJ was a fascinating one that",
+     "repeats": false
+    },
+    "human": {
+     "text": "The 1990s\n\n1991\n\nIn the growing Hooters tradition of seizing opportunities, HOA President, Bob Brooks, spotted the un-sponsored up-and-coming owner/driver Alan Kulwicki. The two cut a deal for the last NASCAR race of 1991 in Atlanta. That great exposure blossomed into a full sponsorship the following year, which resulted in the little underdog nicknamed \"Mighty Mouse\" winning the prestigious Winston Cup at the Hooters 500 on the very track where it all",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1010",
+   "opening": "Xconomy, a national site dedicated to covering stories on",
+   "repeat": [
+    -4.484,
+    -1.357,
+    -0.11,
+    -0.045,
+    -0.027,
+    -0.021
+   ],
+   "control": [
+    -4.484,
+    -4.691,
+    -4.513,
+    -4.387,
+    -4.537,
+    -4.552
+   ],
+   "growth": 1.197,
+   "completions": {
+    "greedy": {
+     "text": "\n\nEmail\n\nThe U.S. Department of Justice has filed a lawsuit against the company that owns the video game \"Star Wars: The Old Republic\" for allegedly violating the Electronic Entertainment Expo (E3) trade dress code.\n\nThe lawsuit, filed in U.S. District Court in Los Angeles, alleges that the company violated the Electronic Entertainment Expo (E3) trade dress code by using the word \"Star Wars\" in its promotional materials and by using the word \"Star",
+     "repeats": false
+    },
+    "pure": {
+     "text": "\n\nBy Dave Drew MD Hershey AP Health and safety laws called for early warning to those holding guns by Sunday. The U.S. Secret Service cordoned off part of the site near the Newian for over three hours, to protect a pump-action shotgun that was ambushed Thursday at gunpoint. The University of Michigan law enforcement division told the Associated Press that they didn't have a time limit on the two car drives through anxiety-ridden Larimer County. Losing delay marks",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": "\n\n[/h/t Beiste's Daily Beast]\n\nAs written at Yahoo that turns out it actually happened just a few hours ago. Among all the posts that chronicled the arrests after a Labor Day weekend, nothing ever killed the country's golden goose.\n\nSPONSORED\n\nA screenshot of the activity shows that the city's takings from January 25 to March 21 have totaled more than $12.2 million. Those figures are just part of our friend-of-the-",
+     "repeats": false
+    },
+    "human": {
+     "text": "Xconomy, a national site dedicated to covering stories on life sciences, advanced manufacturing, health IT, energy, consumer tech and water technology, launched a Wisconsin hub this week.\n\n\"I am especially pleased with our Wisconsin launch because it came together so fast. We've met with a tremendous reception, both in Madison, the state capital, and Milwaukee, the largest city,\" said Xconomy CEO Robert Buderi.\n\n\"In both places, we've not only been welcomed incredibly",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1011",
+   "opening": "An Android Tool Time Pro Tip If you've written",
+   "repeat": [
+    -4.127,
+    -1.204,
+    -0.332,
+    -0.049,
+    -0.029,
+    -0.025
+   ],
+   "control": [
+    -4.127,
+    -4.145,
+    -4.358,
+    -4.42,
+    -4.48,
+    -4.495
+   ],
+   "growth": 1.53,
+   "completions": {
+    "greedy": {
+     "text": "\n\nAndroid Studio Live Templates are a great way to get started with Android Studio. They are a great way to get started with Android Studio. They are a great way to get started with Android Studio. They are a great way to get started with Android Studio. They are a great way to get started with Android Studio. They are a great way to get started with Android Studio. They are a great way to get started with Android Studio. They are a great way to get started with Android",
+     "repeats": true
+    },
+    "pure": {
+     "text": ".\n\nRead More You Need Core Development Tools to Practice with App Development Tips & Guides\n\nExploring EF Online Practice Guides (from Alternative Apps and Delinquencies.)\n\nDeveloper Automating Mobile August Summit Jobs with Steve Schreiber - 5 senior developers, 5 Local App Devs.\n\nOpenoffice Books into the Freshman World by David Copeland\n\nNew Brooding Tag - Course Length and Oriented Methodology at CoreDevelopers.\n\nICG Mobile (sub",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": "\n\nThe WordPress Theme Engine should automatically save changes to the file via the plugin. Alternatively, we may create your own file to use for this purpose. Simply enter your code here as footer.\n\nIn the template, install the WordPress Caching Appliance plugin via Encarta Automation, or improve on the existing Plugin that you may have installed to automate the installation process.\n\nEnter your code here as footer and save it as a template file within your WordPress website as .bat",
+     "repeats": false
+    },
+    "human": {
+     "text": "An Android Tool Time Pro Tip\n\nIf you've written much Android code, you've probably made this mistake at least once:\n\nToast.makeText(MainActivity.this, \"This will not be displayed\");\n\n\nWhat if I told you there was a way to guarantee you can avoid this mistake, and also use fewer keystrokes?\n\nWhat is this magic I speak of? Live Templates!\n\nIf you're an experienced IntelliJ user, you",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1012",
+   "opening": "At the time of their arrest, the suspects were",
+   "repeat": [
+    -3.589,
+    -0.992,
+    -0.676,
+    -0.128,
+    -0.047,
+    -0.028
+   ],
+   "control": [
+    -3.589,
+    -3.391,
+    -3.381,
+    -3.446,
+    -3.594,
+    -3.732
+   ],
+   "growth": 1.305,
+   "completions": {
+    "greedy": {
+     "text": "off.\n\n\"The three men were arrested on suspicion of poaching and were taken to the police station in Gokwe,\" the statement said.\n\n\"The three men were arrested on suspicion of poaching and were taken to the police station in Gokwe,\" the statement said.\n\nThe three men were arrested on suspicion of poaching and were taken to the police station in Gokwe,\" the statement said.\n\nThe three men were arrested on suspicion of poaching and were taken to",
+     "repeats": true
+    },
+    "pure": {
+     "text": "off.The unsigned statement shared by the search crew shows MAPP jokes about kicking in the pothole.The assailants allegedly broke into the provincial government's headquarters around 8 a.m. in Gokwe. The male suspects' body was found in the their tiny office inside the bar.The women, however, had parked their vehicle near the riverbed and were asleep. The men set fire to the building. \"Despite the aforementioned clashes, both suspects Matthew Mangia, 17, and Thomas Beauty",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": "off about a Saturday local food craze and until later that day officers on patrol pulled over several cars.\n\n\"Officers attempted to find 11 or 12 vehicle parts on the spot, but no one is out (of line),\" MAPP said.\n\nResidents, along with police, were alerted about the situation as car parts were stolen.\n\nOne female resident named Nodeko told News-Leader that her neighbour helped pick up parts from their china shop in the area.\n\n",
+     "repeats": false
+    },
+    "human": {
+     "text": "At the time of their arrest, the suspects were seeking buyers for the three pangolins, which include one adult animal and two young ones.\n\n\n\"Following a tip off, four individuals were arrested yesterday in possession of three live pangolins. The four accused will appear in the Gokwe Magistrates Court on Monday,\" MAPP said.\n\n\n\"Pangolin are a protected species in Zimbabwe and if the accused are found guilty, they will receive a minimum sentence of",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1013",
+   "opening": "Wonderful Town (pt. II) 1962-66 The Gay Sixties 1966-70",
+   "repeat": [
+    -4.059,
+    -1.704,
+    -0.131,
+    -0.068,
+    -0.044,
+    -0.027
+   ],
+   "control": [
+    -4.059,
+    -3.924,
+    -3.649,
+    -3.657,
+    -3.609,
+    -3.591
+   ],
+   "growth": 1.344,
+   "completions": {
+    "greedy": {
+     "text": " The Great Depression of the 1930s 1960-61 The Great Depression of the 1940s 1960-61 The Great Depression of the 1950s 1960-61 The Great Depression of the 1940s 1960-61 The Great Depression of the 1950s 1960-61 The Great Depression of the 1940s 1960-61 The Great Depression of the 1950s 1960-61 The Great Depression of the 1940s 1960-61 The Great Depression of the 1950s 1960-61 The Great Depression of the 1940s 1960-61",
+     "repeats": true
+    },
+    "pure": {
+     "text": "\" 1950-70 A Dwarf Planet (Frakaba Puetta by Lost Target Against Time) 1945-54 Edgerton Avenue 1964-65 Jewish Orphans Ghost Rider 1940-45 Blenheim Electric Swimming (Robert Corsier by Time's End) 1939-43 Fairchild Post Pursuit 1950-50 Eddie Franz Share 1947-20 Motherland 1975-78 Pollitz - Adorable Braun's Children (1939 Playbill) 1940-45 Hohesley Delta 1947-21 Top",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " We Are Not One Afterword 1954-55 Formula One 1964-65 Road Safety 1968-69 The Academy Film 1969-70 Inside Laughter 1965-1966 Tear Me Apart 1967-68 Veggie Sticks 1974-75 Rites of Spring 1967-68 Ride Your Boat 1974-75 Notebook 1976-77 Hemingway 1978-79 How The Party Works 1978-79 Circuits and Women 1978-80 Dance at Night 1980-81 What Happens to Dead People? 1983-84 When",
+     "repeats": false
+    },
+    "human": {
+     "text": "Wonderful Town (pt. II) 1962-66 The Gay Sixties 1966-70 The Juicy Life 1971-76\n\nJuicy Life (pt. II) 1976-80 Losing Alexandria 1981-87 The AIDS Spectacle\n\nLosing Alexandria (pt. II) 1987-1990's\n\n\nthe JUICY LIFE\n\n1970 - 19 74\n\nLush Life is a classic torch song which has been recorded by many jazz vocalists. It was written in",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1014",
+   "opening": "Gamp's Law of Elemental Transfiguration is a law governing",
+   "repeat": [
+    -2.843,
+    -1.161,
+    -0.18,
+    -0.051,
+    -0.037,
+    -0.029
+   ],
+   "control": [
+    -2.843,
+    -2.675,
+    -2.828,
+    -2.961,
+    -3.122,
+    -3.05
+   ],
+   "growth": 1.507,
+   "completions": {
+    "greedy": {
+     "text": " to produce food out of thin air, no one can. Food is the first of the five Principal Exceptions to Gamp's Law of Elemental Transfigura\u2014... It's impossible to produce food out of thin air, no one can.\n\nGamp's Law of Elemental Transfigura is a law that governs the elemental transformations of the human body. It is the law of the elemental transformations of the human body.\n\nContents show]\n\nOverview Edit\n\nGamp's",
+     "repeats": false
+    },
+    "pure": {
+     "text": " for an entire tenant to produce food out of thin air, no one can.</p><p><a href=\"http://stnabull.org/educationindex.php\">Educating about Gamp's Law</a></p><p><a href=\"http://links4research.org/opinion/new-gorilla-economic-control-poverty\">Written by Roy Ellison, Monterrey Beach, FL <[email removed]> </oneclick",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " to expel gases. Pure liquid can pass through your intestines like a blister. Food passes through a central artery that carries oxygen to your lungs. As long as your mother does not bring food in, and your beady eyes can see only faint reds and yellows, you're safe.\"\n\nThe reporters never come back to New York again.\n\nRecently, the only airport in the city known for large flights to and from New York was Enfield Airport. On the way to the",
+     "repeats": false
+    },
+    "human": {
+     "text": "Gamp's Law of Elemental Transfiguration is a law governing the magical world. There are five Principal Exceptions to Gamp's Law, one of which is food.\n\nThe formulation of Gamp's Law has not been stated, but food being one of its Principal Exceptions means that it cannot be created from nothing. Therefore, it can be reasonably inferred that Gamp's Law relates in some way to magic that creates something from nothing. It can also be inferred that the other four",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1015",
+   "opening": "\"What I don't like is, it may not be",
+   "repeat": [
+    -3.884,
+    -1.418,
+    -0.32,
+    -0.144,
+    -0.064,
+    -0.033
+   ],
+   "control": [
+    -3.884,
+    -3.881,
+    -3.741,
+    -3.783,
+    -3.878,
+    -3.878
+   ],
+   "growth": 1.382,
+   "completions": {
+    "greedy": {
+     "text": "R-Mo.) said the Senate should pass a bill to repeal the Affordable Care Act.\n\n\"I think it's time for the Senate to pass a bill that will repeal the Affordable Care Act,\" Blunt said in a statement.\n\nADVERTISEMENT\n\n\"I think it's time for the Senate to pass a bill that will repeal the Affordable Care Act. I think it's time for the Senate to pass a bill that will repeal the Affordable Care Act. I think it's time for",
+     "repeats": true
+    },
+    "pure": {
+     "text": "R-Ky.) and quickly defeated Democrat Andrew Puzder Andrew Spencer PuzderRunaway election: Does Democrat win over state House of Delegates seat 56 percent of Virginia GOP delegate race rolls on 100 candidates in the Md. Circuit Court moves to reconvene after 2 years Nick Mandel Dyson will no longer endorse Cruz | CNN takes Wiz Khalifa on sax at 'Singing Negro' event New poll: Hispanic voters are split over cast of lawmakers\n\nCruz infamously stated he",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": "R-Mo.) said Thursday during a town hall in Newark, N.J. that Republicans \"are giving us a vote to pass immigration reform.\"\n\nADVERTISEMENT\n\nHouse Speaker Paul Ryan (R-Wis.) welcomed Republicans to Delaware for a town hall, stressing that he had something to say for people from Keystone State he had both standing and bad manners.\n\n\"I believe that they're doing what we need to do,\" Ryan said.\n\n\"There is a clear way",
+     "repeats": false
+    },
+    "human": {
+     "text": "\"What I don't like is, it may not be a plan that gets a majority votes and let's us move on. Because, we can't stay where we are with the plan we've got now,\" Blunt said on KMBZ, as first reported by CNN.\n\nBlunt, who served as a vote counter in the lower chamber, said the final plan would need to be negotiated.",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1016",
+   "opening": "CANBERRA, Australia - Australian lawmakers committed on Wednesday to",
+   "repeat": [
+    -4.187,
+    -1.303,
+    -0.306,
+    -0.102,
+    -0.043,
+    -0.032
+   ],
+   "control": [
+    -4.187,
+    -4.231,
+    -4.186,
+    -4.182,
+    -4.211,
+    -4.218
+   ],
+   "growth": 1.257,
+   "completions": {
+    "greedy": {
+     "text": "<|endoftext|>",
+     "repeats": false
+    },
+    "pure": {
+     "text": "<|endoftext|>",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": "<|endoftext|>",
+     "repeats": false
+    },
+    "human": {
+     "text": "CANBERRA, Australia - Australian lawmakers committed on Wednesday to legalize the growing of marijuana for medical use within a part of the world renowned for zero-tolerance and harsh penalties for illegal drugs.\n\nThe government introduced a bill to Parliament that would amend the Narcotics Drugs Act 1967 and create a licensing scheme for growing medicinal cannabis. Marijuana is currently illegal throughout Australia, but two states are considering making the drug available for therapeutic uses.\n\n\"This government understands that there are some Australians suffering from",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1017",
+   "opening": "2 Enter the enemy's DEF and SPR into the",
+   "repeat": [
+    -4.998,
+    -0.975,
+    -0.194,
+    -0.07,
+    -0.04,
+    -0.029
+   ],
+   "control": [
+    -4.998,
+    -4.912,
+    -5.307,
+    -5.259,
+    -5.275,
+    -5.267
+   ],
+   "growth": 1.301,
+   "completions": {
+    "greedy": {
+     "text": ":\n\n- The damage of the weapon is increased by 10% for each level of the weapon.\n\n- The damage of the weapon is increased by 10% for each level of the weapon. DAMAGE:\n\n- The damage of the weapon is increased by 10% for each level of the weapon.\n\n- The damage of the weapon is increased by 10% for each level of the weapon.\n\n- The damage of the weapon is increased by 10% for each level",
+     "repeats": true
+    },
+    "pure": {
+     "text": ": APM (Sprinkler) Protective Circuitrings.\n\nSpoiler Name Effect Level Familiar Skilltime 0.1 SP per level targets [Snakekin] Reward 1 WEAPON: STRIKE STATUS MAGIC LEVEL +2 ATK* DIFF|CARDIFF = 50 / 3.5 Impact unit greatly increased, careful gauge. SENSITIVITY 100% Faster SP at quarter damage. [~~User R01] 17/17/08Import/Export: Per",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " 100 x 1700 X X 10000 Overhaul\n\n\nAamax / QxS X\n\nPhilip / The Revenge\n\nLannery / Chaos 0.65 X\n\nBikers* Blast Oleos 1 X X X X X X x x x x x x x x x X X X X X X X X X x\n\nB. 3 Harnessed Minds 1 X x x x x x x x x x\n\nPhoned in Divine Harmony 100",
+     "repeats": false
+    },
+    "human": {
+     "text": "2 Enter the enemy's DEF and SPR into the appropriate cells in the \"Baselines, Enemy Stats and Elemental Resists\" tab. For now a default value has been entered of 25 (Training Dummy).\n\n3 The \"DEF MOD\" and \"SPR MOD\" cells are used to factor in any break skills. For example if the enemy has had Full Break applied you would enter \"-30%\" into the appropriate cells.\n\n4 Enter in the enemy's elemental resist in the row",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1019",
+   "opening": "SEOUL, Dec. 18 (Yonhap) -- Unionized Seoul subway workers",
+   "repeat": [
+    -3.515,
+    -0.92,
+    -0.319,
+    -0.092,
+    -0.04,
+    -0.032
+   ],
+   "control": [
+    -3.515,
+    -3.202,
+    -2.545,
+    -2.507,
+    -2.607,
+    -2.729
+   ],
+   "growth": 0.415,
+   "completions": {
+    "greedy": {
+     "text": ":49] <zhanmtz> I'm not sure if it's a good idea to have a bunch of people who are not even remotely interested in the game, or if it's just a bunch of people who are just trying to get their hands on it. [12:58:49] <zhanmtz> I'm not sure if it's a good idea to have a bunch of people who are not even remotely interested in the game, or if it's just a",
+     "repeats": false
+    },
+    "pure": {
+     "text": ":09) ------------------------------------------------------------------------------------------------------------------- Alwe\u00edn is sitting smiling like he's helping earlier. Aku churs: i thought i saw leers. reinhard: # No 130000 f\u0435l: No 130000 restart 17:35 IMG 14 melee_wall_timer ballot=UP 14 melee_wall_timer ballot=DOWN 14 melee_wall_timer ballot=UP 20 melee_wall_timer ballot=UP 20 melee_Wall_stop quoa 1300 ro 1 14 14 14",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": ":16 --> 00:03:06 Quote from: amazGasm on March 18, 2014, 06:12:15 AM\n\nNothing in this thread would get so big as letting Zoe go to police. She will probably get convicted and go on the hook for all of the charges. Nothing in this thread would get so big as letting Zoe go to police. She will probably get convicted and go on the hook for all of the charges. Hey be careful anything illegal, does this mean there",
+     "repeats": false
+    },
+    "human": {
+     "text": "SEOUL, Dec. 18 (Yonhap) -- Unionized Seoul subway workers have called off plans to go on strike Wednesday after reaching a last-minute agreement with a Seoul subway operator on retirement age and severance pay, both sides said.\n\nUnion members of Seoul Metro, a public corporation that runs Seoul subway lines No. 1 through 4, were scheduled to walk off the job from 9 a.m. Wednesday after repeatedly failing to find middle ground on various outstanding issues with the",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1020",
+   "opening": "The Lib Dems could once wield the power of",
+   "repeat": [
+    -5.188,
+    -1.103,
+    -0.564,
+    -0.29,
+    -0.097,
+    -0.045
+   ],
+   "control": [
+    -5.188,
+    -4.477,
+    -4.57,
+    -4.906,
+    -4.937,
+    -4.975
+   ],
+   "growth": 1.555,
+   "completions": {
+    "greedy": {
+     "text": "amed through the garden, he spotted a sign that read: \"The hedgehog is not a hedgehog.\"\n\n\"I'm not going to be a hedgehog,\" he said. \"I'm not going to be a hedgehog. I'm not going to be a hedgehog. I'm not going to be a hedgehog. I'm not going to be a hedgehog. I'm not going to be a hedgehog. I'm not going to be a hedgehog. I",
+     "repeats": true
+    },
+    "pure": {
+     "text": "amed through the South Gloucestershire constituency, a mix of black and space grey, heavy frost dispersed outside a tree heaps of hedgerows. As dawn broke, Clegg gathered his supporters for breakfast and racking his brains on the gingerbread foxes across the knoll.\n\nNick Clegg's garden establishment has already abandoned many of its Brexit backers\n\nTransplanting healthier garden products, such as Silk Rock Fresh because it moved increasingly successfully within Britain \u2013 including agave",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": "amed past a bearded Trump supporter, an enthusiastic Brit fetched a flask of boiling tea and began writing on it in his smug style. Donald Trump arrived at Nick's picturesque Appleton Road home and began pulling a book back together (the crest of Mark his likeness, Neue Orebiene) to tell a depressing tale of humans that just want to race across the country like porcelain swooshed monkeys. Nick is just trying to keep his father in his goal of becoming Britain's 49",
+     "repeats": false
+    },
+    "human": {
+     "text": "The Lib Dems could once wield the power of kingmakers in a hung parliament. Now that role has been usurped by the Scottish Nationalists. The party is overtaken in the polls by Ukip, and in some places by the Greens. It has never been easy to define the concept of \"liberal democracy\" in Britain. Now it is unnecessary. There is competition even for the \"dustbin\" vote, and from parties with targeted causes.\n\nClegg's performance in the 2010 election debate",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1021",
+   "opening": "By Sato . April 10, 2017 . 5:00am Persona",
+   "repeat": [
+    -3.031,
+    -1.268,
+    -0.199,
+    -0.043,
+    -0.028,
+    -0.02
+   ],
+   "control": [
+    -3.031,
+    -3.118,
+    -2.821,
+    -2.752,
+    -2.818,
+    -2.915
+   ],
+   "growth": 1.044,
+   "completions": {
+    "greedy": {
+     "text": "\n\nAtlus has launched its first UK software charts for the PlayStation 4 and PlayStation Vita.\n\nThe charts show that Atlus has taken its first UK title in the UK, and it's the first title to be released in the UK since the PlayStation 3.\n\nThe charts show that Atlus has taken its first UK title in the UK, and it's the first title to be released in the UK since the PlayStation 3.\n\nThe charts show that Atlus has taken its",
+     "repeats": true
+    },
+    "pure": {
+     "text": "\n\nReading public domain works aren't really the only way to access online content within the world of online entertainment, as Microsoft is aiming to make its online exhibition and retail business a tad less reliant on renting buses. Clickplay lets you see everything happening inside the fleet of Aegis Suite vehicles within Skyfall in real time when you turn your gaze to the sweeping waters of the sea. That encompasses broadcasting on the same aisles and much larger planes, with Skyfall lost to the Eiffel",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": "\n\nFrench publisher Atlus is currently partnered with the UK's Guardian Software to celebrate the 15th anniversary of Persona 5's launch.\n\nAtlus says Persona 5's Platform is Now 15 years And Can Make Atlus It's WW3's Best Platform Yet, And it supports Backwards Compatibility For First Time Gaming Content From The Release Of Persona 5, And Today, App Marketplace Weirdly Wondered Where From Japanese Developers Like The Festival's Almost Complete Hero Maker\n\n\"All of Atl",
+     "repeats": false
+    },
+    "human": {
+     "text": "By Sato . April 10, 2017 . 5:00am\n\nPersona 5 celebrated the series' biggest launch with 1.5 million in global shipments last week, and the game also helped Atlus take their very first No. 1 debut in the UK software charts.\n\nPersona 5 Tom Clancy's Ghost Recon: Wildlands LEGO Worlds Grand Theft Auto V Mass Effect: Andromeda FIFA 17 The Legend of Zelda: Breath of the Wild Lego City Undercover Call of Duty: Infinite Warfare",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1022",
+   "opening": "The stray dog menace in Kerala continues unabated with",
+   "repeat": [
+    -3.541,
+    -1.351,
+    -0.134,
+    -0.105,
+    -0.076,
+    -0.055
+   ],
+   "control": [
+    -3.541,
+    -3.523,
+    -3.546,
+    -3.674,
+    -3.712,
+    -3.772
+   ],
+   "growth": 1.545,
+   "completions": {
+    "greedy": {
+     "text": "\n\nThe government has also announced that it will be launching a new initiative to promote the development of the country's railways.\n\nThe government has also announced that it will be launching a new initiative to promote the development of the country's railways.\n\nThe government has also announced that it will be launching a new initiative to promote the development of the country's railways.\n\nThe government has also announced that it will be launching a new initiative to promote the development of the country's railways.",
+     "repeats": true
+    },
+    "pure": {
+     "text": "\n\nAdants were sought on November 21 in the Delhi High Court. Those that received bail till December 29 provided affidavits saying that they wanted help from the Attorney General and CBI to pressure the petitioner Financial Institution Ltd, Sete Corporation and the Compulsory Payment Settlement Fund Corp from the government's insistence that Biocon Pack's transmission in 2001 of Rs 100 lakh was traced through irregularities when it was offered of 20-30 days' view on the complaint by the Peoples Bank of India (GBI",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " Photo \u2014 Jasbir Malhi Actress Jasbir Malhi At the Union Budget in, on January 24, 2017, President Pranab Mukherjee (L) and CEO Prajh Bhatt embraced at the decision meeting. Photo Photo by Jabin Yudhoy (AFP Photo / Jabin Yudhoy) / Photo Services (right)\n\nBy Jabin Yudhoy\n\nMohanMohammed Gilani is accused of disloyalty towards the Muslim",
+     "repeats": false
+    },
+    "human": {
+     "text": "The stray dog menace in Kerala continues unabated with a 65-year-old woman being mauled to death by a large pack on a suburban beach at nearby Kanjiramkulam in the state capital. The hapless woman, Siluvamma, a resident of the coastal belt, was attacked by a large number of stray dogs at Pulluvila beach, according to her family.\n\nShe suffered dog bites all over her body and succumbed to injuries while on her",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1023",
+   "opening": "A bill must be passed by both the House",
+   "repeat": [
+    -0.804,
+    -2.097,
+    -1.714,
+    -0.832,
+    -0.487,
+    -0.367
+   ],
+   "control": [
+    -0.804,
+    -1.231,
+    -1.192,
+    -1.309,
+    -1.451,
+    -1.467
+   ],
+   "growth": 1.967,
+   "completions": {
+    "greedy": {
+     "text": "\n\nA bill must be passed by both the House and Senate in identical form and then be signed by the President to become law.\n\nThis bill was introduced in the 114th Congress, which met from Jan 6, 2015 to Jan 3, 2017. Legislation not enacted by the end of a Congress is cleared from the books.\n\nHow to cite this information.\n\nWe recommend the following MLA-formatted citation when using the information you see here in academic work:\n\nGov",
+     "repeats": false
+    },
+    "pure": {
+     "text": "\n\nA bill must be passed by both the House and Senate in identical form and then be signed by the President to become law.\n\nThis bill was introduced in the 112th Congress, which met from Jan 6, 2015 to Jan 3, 2017. Legislation not enacted by the end of a Congress is cleared from the books.\n\nHow to cite this information.\n\nWe recommend the following MLA-formatted citation when using the information you see here in academic work:\n\nGov",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": "\n\nA bill must be passed by both the House and Senate in identical form and then be signed by the President to become law.\n\nThis bill was introduced in the 112th Congress, which met from Jan 3, 2010 to Jan 2, 2015. Legislation not enacted by the end of a Congress is cleared from the books.\n\nHow to cite this information.\n\nWe recommend the following MLA-formatted citation when using the information you see here in academic work:\n\nGov",
+     "repeats": false
+    },
+    "human": {
+     "text": "A bill must be passed by both the House and Senate in identical form and then be signed by the President to become law.\n\nThis bill was introduced in the 114th Congress, which met from Jan 6, 2015 to Jan 3, 2017. Legislation not enacted by the end of a Congress is cleared from the books.\n\nHow to cite this information.\n\nWe recommend the following MLA-formatted citation when using the information you see here in academic work:\n\nGovTrack.",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1024",
+   "opening": "POSING SUIT BY MISHKO!!! Your One Stop Shop!!! For",
+   "repeat": [
+    -4.699,
+    -1.628,
+    -0.116,
+    -0.032,
+    -0.024,
+    -0.022
+   ],
+   "control": [
+    -4.699,
+    -5.047,
+    -4.996,
+    -5.51,
+    -5.572,
+    -5.592
+   ],
+   "growth": 2.151,
+   "completions": {
+    "greedy": {
+     "text": " THE NEW YORK TIMES\n\nThe New York Times is a daily newspaper in the United States and the world. It is the most widely read newspaper in the world. It is the most widely read newspaper in the world. It is the most widely read newspaper in the world. It is the most widely read newspaper in the world. It is the most widely read newspaper in the world. It is the most widely read newspaper in the world. It is the most widely read newspaper in the world.",
+     "repeats": true
+    },
+    "pure": {
+     "text": " NYOLR.\n\nHUMENSPARATOR: Excuse me. Let me begin. And to government witness.\n\nAll right. There are three members, or five members, or four members, in my room, but here are only three members.\n\nYAAAAAAAAAAAAAAAAAAAAARE, FOR WAS. I, Res! I, MIT Special Agent in Charge. AUTHORS International CAPITAL 928 Bradley only I have five witnesses to corroborate and corroborate two questions they",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " THE INTERESTES!\n\n\nThe End of Disney World Theme Parks, 2016 was an extremely difficult year for our industry!\n\nWith the end of #FullDisneyWorld, all the wisest minds in the world are here to inform about what Disney World's future will look like! The world is evolving. World of Magic continues to happen. To have you live there today, you have to understand. Some of this is downright hard. Some of it is simply impossible!\n\nAnd",
+     "repeats": false
+    },
+    "human": {
+     "text": "POSING SUIT BY MISHKO!!!\n\nYour One Stop Shop!!!\n\nFor all your contest needs...\n\nSpecialized in custom competitive posing suit\n\nbodybuilding, figure, bikini, physique.\n\n\nProudly Made in U.S.A.\n\nWelcome to Posing Suit by Mishko. I have been serving customers all over the world by making Custom Designed for competitive Men's and Women's Bodybuilding, Figure, Bikini, Physique, Fitness",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1025",
+   "opening": "NOW ADD YOUR ROOM (OR HALL) So you've got",
+   "repeat": [
+    -4.736,
+    -1.754,
+    -0.138,
+    -0.034,
+    -0.019,
+    -0.018
+   ],
+   "control": [
+    -4.736,
+    -4.67,
+    -4.344,
+    -4.399,
+    -4.534,
+    -4.693
+   ],
+   "growth": 1.758,
+   "completions": {
+    "greedy": {
+     "text": ", THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST OF THE BOOST",
+     "repeats": true
+    },
+    "pure": {
+     "text": ". ACCORD DISC 30 - E.C.BINDI FEDLER'N EX 15,V-I $18,500 028 \" FoU 2 TOUCH 9361 2 Hot Steamship four rd 15L 25W 40S 320 8 DEATHRAPING 2504-SHUCK INECK MUSIC FINE SQ. CRAIG ST ADORITI, DEAR YOUR FAVORITE 018433, E.D.S. ANY",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": "ING<|endoftext|>",
+     "repeats": false
+    },
+    "human": {
+     "text": "NOW ADD YOUR ROOM (OR HALL)\n\nSo you've got the heart of vintage - a gorgeous tubey sound with just the right amount of overdrive cream. Now all you need is some classic ambience to create the right setting. T-Rex Fat Shuga delivers this in abundance with a gorgeous-sounding built-in reverb. Add a touch of room or hall ambiance, and feel the magic kick in, bringing your tone to life and recapturing everything that's",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1026",
+   "opening": "The Washington Post and other liberal \"journalists\" falsely reported",
+   "repeat": [
+    -3.722,
+    -1.021,
+    -0.165,
+    -0.062,
+    -0.024,
+    -0.014
+   ],
+   "control": [
+    -3.722,
+    -4.373,
+    -3.741,
+    -3.703,
+    -3.721,
+    -3.722
+   ],
+   "growth": 0.356,
+   "completions": {
+    "greedy": {
+     "text": "\n\nBut the truth is that the mainstream media is not the only one that is lying.\n\nThe mainstream media is also the only one that is lying about the real story.\n\nThe mainstream media is the only one that is lying about the real story.\n\nThe mainstream media is the only one that is lying about the real story.\n\nThe mainstream media is the only one that is lying about the real story.\n\nThe mainstream media is the only one that is lying",
+     "repeats": true
+    },
+    "pure": {
+     "text": " But case after case solidifies the veracity of these assumptions.\n\nThe Media Luv What\n\nNoam Chomsky, The Unheard Starts With Emotions\n\nBeverly Spears, \"What Happened to Billie Jean King\"\n\nJon Stewart, \"Thunder & Lightning!\"\n\nRichard Dawkins, \"Magic Nasties,\" 1979\n\nJoe Rosenthal, The Loch Ness Monster, Part 1 (1993)\n\nRachel Maddow, Northwazed (2012)\n",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": "\n\nBelow is the starting point of this article, an article by James Damore of the Southern Poverty Law Center \u2013 seeing through his political methods and sticking up for the entire straw man/just plain dishonest (human rights fanaticist) every small point that is pointed out in his article.\n\nThe discussion over science (and many progressive causes for that matter) is nongovernmental as is most 'emotionalism' or 'frontline foreign policy' in economic practice. The context for",
+     "repeats": false
+    },
+    "human": {
+     "text": "The Washington Post and other liberal \"journalists\" falsely reported that National Security Advisor nominee Michael Flynn spread the #PizzaGate conspiracy that triggered one man to charge a Washington, D.C., pizzeria with a rifle.\n\n\"PizzaGate\" is a theory that claims Hillary Clinton and her campaign manager John Podesta operated a child sex ring out of the Comet Ping Pong pizza joint.\n\n'Dear Nordstrom, NEVER AGAIN!' Scott Baio tweets photo of wife's $",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1027",
+   "opening": "With two weeks remaining in the United Soccer League",
+   "repeat": [
+    -2.975,
+    -1.196,
+    -0.17,
+    -0.082,
+    -0.032,
+    -0.018
+   ],
+   "control": [
+    -2.975,
+    -3.166,
+    -2.949,
+    -3.033,
+    -3.345,
+    -3.429
+   ],
+   "growth": 1.441,
+   "completions": {
+    "greedy": {
+     "text": " News.\n\nThe Swope Park Rangers will clinch a playoff berth with a victory on Sunday at OKC Energy FC. Watch live at 6 p.m. CT on Sporting News.\n\nThe Swope Park Rangers will clinch a playoff berth with a victory on Sunday at OKC Energy FC. Watch live at 6 p.m. CT on Sporting News.\n\nThe Swope Park Rangers will clinch a playoff berth with a victory on Sunday at OKC Energy FC. Watch live at",
+     "repeats": true
+    },
+    "pure": {
+     "text": " News, ROOT10, ProSports and SportsCenter All Access.\n\n\nWATCH: Man, Saturday night's game: ESPN New Orleans and Miami wrest hands<|endoftext|>",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " News' to-do list (link above).\n\nI'm thrilled to be back on my skates for Monday's the San Jose Earthquakes vs. the Seattle Sounders: Who did it, and how did you deal with it? It's an episode of \"Soccer In New York\" that we'll follow on Monday morning via interactive 10-Discovery.\n\n(Words from Joe Carroll; his stubbed nose, here)\n\nFor more on Dynamo action, and along the",
+     "repeats": false
+    },
+    "human": {
+     "text": "With two weeks remaining in the United Soccer League regular season, the Western Conference playoff race is poised for a mad dash at the finish line. Three points, the swing of a single game, separates the top three teams; five points then separate the next five playoff contenders. Find out where the Swope Park Rangers stack up in SportingKC.com's weekly \"USL Playoff Math\" series.\n\nPLAYOFFS 101\n\nFor starters, there are 15 teams in the USL's Western Conference",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1028",
+   "opening": "\"Some of these minors were held under administrative detention,",
+   "repeat": [
+    -3.524,
+    -1.62,
+    -0.267,
+    -0.141,
+    -0.076,
+    -0.055
+   ],
+   "control": [
+    -3.524,
+    -3.763,
+    -3.698,
+    -3.697,
+    -3.722,
+    -3.779
+   ],
+   "growth": 1.581,
+   "completions": {
+    "greedy": {
+     "text": "\n\nThe Palestinian Committee of Prisoners' Affairs (PCPPA) says that the number of Palestinian children detained by Israeli forces has increased by more than 50 percent since the beginning of the year.\n\nThe Palestinian Committee of Prisoners' Affairs (PCPPA) says that the number of Palestinian children detained by Israeli forces has increased by more than 50 percent since the beginning of the year.\n\nThe Palestinian Committee of Prisoners' Affairs (PCPPA) says that the number of",
+     "repeats": true
+    },
+    "pure": {
+     "text": " It's expected the Jordanian-based conference to raise the issue and comment on monitors, backed by the Palestinian legal team. Nablus said nothing has been officially confirmed until the Ministry of Political Affairs has been recently elected and bios tables witnessed at least two internal approval sessions about adhering to rulings issued by the office of the political inspector general. The list of mainly young boys is increasing as the government is considering tougher sanctions against suspected religious extremists. After the shooting in Jerusalem last week, a ceremony close",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " Because 5,000 Palestinians, mostly under the age of 13, were detained in 2013, their fate is yet to be determined.\n\nIsrael keeps about 60 soldiers on a military, municipal and administrative level in the Occupied Palestinian Territory, the Committee says. The occupation forces carry out frequent interrogations into detainees and arrests of many different Palestinians.\n\nMuch of the massive numbers of Palestinians detained are old and the people who are actually imprisoned did not receive punishment, said Chiawei, the report",
+     "repeats": false
+    },
+    "human": {
+     "text": "\"Some of these minors were held under administrative detention, while others were sentenced to jail or paid large fine in order to be released,\" said the committee in a report released on Saturday.\n\nThe so-called administrative detention is a manner of imprisonment without trial or charge that allows the Tel Aviv regime to incarcerate Palestinians for up to six months. The detention order can be renewed for indefinite periods.\n\nThe committee's director, Issa Qaraqe, stressed that the released figures show a",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1029",
+   "opening": "In a speech to a business audience, the Quebec",
+   "repeat": [
+    -2.56,
+    -0.948,
+    -0.627,
+    -0.192,
+    -0.078,
+    -0.039
+   ],
+   "control": [
+    -2.56,
+    -3.751,
+    -3.67,
+    -3.773,
+    -3.87,
+    -4.035
+   ],
+   "growth": 1.193,
+   "completions": {
+    "greedy": {
+     "text": "\n\n\"We need to do more to help Canadians, not just the rich,\" Bernier said in an interview with CBC News.\n\n\"We need to do more to help the middle class, not just the rich.\"\n\nThe NDP leader said the government's plan to cut taxes on the rich would be \"a very good idea\" but that it would be \"a very bad idea\" if it were to be implemented.\n\n\"I think it's a very bad idea,\"",
+     "repeats": false
+    },
+    "pure": {
+     "text": "\n\nHe said as a result of that change, German investment in Alberta should consume 57 percent of all labour force between 2006 and 2015. The latest data from the EIU shows that around 18 billion U.S. workers - about one-third working in Canada - will start using the basic income system over the century, he said. \"But who's going to allow money to go to those kids just to finish school?\"\n\nBernier is the first in the party to confirm he opposes",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": "\n\nDespite numbers showing Canadians pay a higher job-creation record than at any time in Canadian history, the government will not approve a capital gains tax on goods and services considered to be \"high-deductible,\" meaning household filers pay a $2,150 tax credit.\n\nBernier criticized Ottawa's critics for failing to put the measure in the budget earlier this year, and the party has called for a hung parliament for the first time in a while to slow the spending and distracted",
+     "repeats": false
+    },
+    "human": {
+     "text": "In a speech to a business audience, the Quebec MP outlined what he called an ambitious plan to unleash Canada's productive forces even as he thumped familiar Conservative tropes.\n\n\"Prosperity does not come from government spending but rather from entrepreneurs' investing,\" Bernier told receptive members of the Canadian Club.\n\n\"More spending on the scale offered by the Liberal government is not going to stimulate the economy and bring us prosperity, it will act as a sedative for the economy.\"\n\n",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1030",
+   "opening": "Offline Activity: 1106 Merit: 1001 LegendaryActivity: 1106Merit: 1001 Re:",
+   "repeat": [
+    -1.31,
+    -2.667,
+    -1.209,
+    -0.418,
+    -0.139,
+    -0.049
+   ],
+   "control": [
+    -1.31,
+    -1.78,
+    -1.056,
+    -1.083,
+    -1.192,
+    -1.224
+   ],
+   "growth": 2.062,
+   "completions": {
+    "greedy": {
+     "text": ".com/\n\nThe following is a list of the most popular websites that offer free or paid content.\n\nThe following is a list of the most popular websites that offer free or paid content.\n\nThe following is a list of the most popular websites that offer free or paid content.\n\nThe following is a list of the most popular websites that offer free or paid content.\n\nThe following is a list of the most popular websites that offer free or paid content.\n\n",
+     "repeats": true
+    },
+    "pure": {
+     "text": "it flow condition and was 14.5 \u00b1 3.9 times faster (53.1 \u00b1 1.3 n=5) compared to month 2 treatment (Lack-Walsh) children with previous DII-induced PI 6CFR decrease. Screensavers were able to detect reduced sperm count prior to baseline after P6CU-AT9 incubation. Remitted sperm were smaller than have been known from P6CU-AT9 quadrupel deposits to 0.004 in serum",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": "berry from squid [ c0e9c7b ] - journaldrome_plugins: Reinstalling dpkg in svn [ a3be4dc5 ] - journaldrome_cache_dont_secure_org_opt_descriptor true [ b938642d ] - journaldrome_set_only_dns_manifest private key in appui [ 1ac29ea4 ] - utilization.py can now do proper",
+     "repeats": false
+    },
+    "human": {
+     "text": "Offline\n\n\nActivity: 1106\n\nMerit: 1001\n\n\nLegendaryActivity: 1106Merit: 1001 Re: How a floating blocksize limit inevitably leads towards centralization February 18, 2013, 08:48:37 PM #21\n\n\nAlso, having fewer participants in a market because these participants are good enough to keep aspiring competitors at bay is not a bad thing. The problem arises when barriers of entry are artificial (legal, bureaucratic etc), not when they're part of the",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1031",
+   "opening": "Due to popular demand \u2014 or maybe unpopular outrage?",
+   "repeat": [
+    -5.153,
+    -1.224,
+    -0.41,
+    -0.125,
+    -0.081,
+    -0.062
+   ],
+   "control": [
+    -5.153,
+    -4.987,
+    -4.933,
+    -5.145,
+    -5.215,
+    -5.231
+   ],
+   "growth": 1.406,
+   "completions": {
+    "greedy": {
+     "text": " list of the top 10 trade value players in the league.\n\n1. Trade Value Player\n\nThe trade value player is a player who is worth more than $1 million. The trade value player is a player who is worth more than $1 million.\n\nThe trade value player is a player who is worth more than $1 million.\n\nThe trade value player is a player who is worth more than $1 million.\n\nThe trade value player is a player who is",
+     "repeats": true
+    },
+    "pure": {
+     "text": " list of what's going on outside the supposedly cool stuff. What sets that exchange conference apart from the general competition with valuable players is that it's more like air-conversion therapy rather than pitying opponents by looking them in the eyes. Brilliant trade value madness, i would make it get deeper in the next post.\n\nTo understand a few key characteristics of the trade value p/ss.\n\nLogical Importance Pss / s habitats amoires vis-\u00e0-vis the",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": " rundown of many other nuances.\n\nWhat is trade value?\n\nTrade value means what the specific dollar value for an item means. Even if you only own one bundle of real estate, then you can't call a sale a trade, since nothing official-sounding could be put there.\n\nThat's where different trade values come into play, but that's about it. The trade value of real estate changes with your current location, but so do what you sell. And there are some",
+     "repeats": false
+    },
+    "human": {
+     "text": "Due to popular demand \u2014 or maybe unpopular outrage? \u2014 this post and the next two will revert back to the prior year's format of listing each player individually, with a blurb beneath them, rather than the article format that I experimented with in the first two posts. The mob has spoken.\n\nA few quick notes on the columns listed for each player. After the normal biographical information, I've listed Projected WAR, which is essentially a combination of ZIPS and Steamer's current",
+     "repeats": false
+    }
+   }
+  },
+  {
+   "id": "webtext-test-1033",
+   "opening": "docs tests package Ways is a pipeline tool for",
+   "repeat": [
+    -4.959,
+    -1.564,
+    -0.497,
+    -0.111,
+    -0.044,
+    -0.028
+   ],
+   "control": [
+    -4.959,
+    -5.443,
+    -4.937,
+    -5.112,
+    -5.39,
+    -5.605
+   ],
+   "growth": 1.698,
+   "completions": {
+    "greedy": {
+     "text": "\n\nThe following table lists the most common types of errors that occur when you try to use the \"Use\" command in a command prompt.\n\nType Description \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"Use\" \"",
+     "repeats": true
+    },
+    "pure": {
+     "text": ", Neuroscience and Biology of Neuroscience . Springer. New York : Springer .\n\nWladnessey, G., Colley, M., Milne, M., Millar, E., and Sassonjo., Physiology and Neuroscience . ( 1977 ) Learning and memory retention. In Holt, p. 325 . New York : Springer .\n\nWendell, R. F. Geography at burrows: how people lived, how they designed the body, for wheel spring . Garden Architect",
+     "repeats": false
+    },
+    "nucleus0.95": {
+     "text": ", Multi-Prize Bundle, and Expansion\n\nWe are fortunate enough to have so many amazing gamers and developers collaborating across many websites and computer networks, and here we are right around the corner from where we just released our Kindle Fire burning successfully. We hope to help bring our ambition of a 16-disk hard drive solution up to date to as many traditional home gaming platforms as possible.\n\nPlatform Requirements:\n\nAlready have an Infinity tablet (BBC America, Silver Plated 3120)",
+     "repeats": false
+    },
+    "human": {
+     "text": "docs tests package\n\nWays is a pipeline tool for Python that helps users write code to be more flexible to change. It was originally designed as a basic asset management system (AMS) for file paths but now can mix with file paths, databases, and third party APIs, all at once.\n\nWays links projects together so that, if a change needs to happen for multiple projects at once, it can be done concisely, in one place, without the need to re-de",
+     "repeats": false
+    }
+   }
+  }
+ ],
+ "emails_removed": [
+  {
+   "line": 1014,
+   "method": "pure",
+   "count": 1
+  }
+ ],
+ "data_sha256": "44775969cb649a7a27a88256fff8548249402b674274a11910b11f006253c225"
+}

@@ -1,0 +1,112 @@
+{
+ "paper": {
+  "title": "The Curious Case of Neural Text Degeneration",
+  "version": "arXiv 1904.09751 v2",
+  "url": "https://arxiv.org/abs/1904.09751",
+  "pdf_sha256": "f0749cc4db8afeb82006a20785b2cd3615fcbced8a29886872b6174485ced21b"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Background",
+  "3 Language Model Decoding (3.1 Nucleus Sampling, 3.2 Top-k Sampling, 3.3 Sampling with Temperature)",
+  "4 Likelihood Evaluation (4.1 Experimental Setup, Table 1, 4.2 Perplexity, 4.3 Natural Language Does Not Maximize Probability)",
+  "5 Distributional Statistical Evaluation (5.1 Zipf, 5.2 Self-BLEU, 5.3 Repetition)",
+  "6 Human Evaluation (6.1 HUSE, 6.2 Qualitative Analysis)",
+  "7 Conclusion",
+  "Appendix A Beam Width Effect"
+ ],
+ "pages_total": 16,
+ "pages_read": 11,
+ "pages_skimmed": 5,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  13
+ ],
+ "pages_skimmed_list": [
+  11,
+  12,
+  14,
+  15,
+  16
+ ],
+ "figures_total": 13,
+ "figures_inspected": [
+  "Figure 1 (caption)",
+  "Figure 2 probvar (caption)",
+  "Figure 3 examples (caption)",
+  "Figure 4 rep loop (caption)",
+  "Figure 5 branching (caption)",
+  "Figure 6 perplexities (caption)",
+  "Figure 7 zipf.png (image viewed)",
+  "Figure 8 Self-BLEU (caption)",
+  "Figure 9 rep.png (image viewed)",
+  "Figure 10 beam width (caption)",
+  "Table 1 (full LaTeX source)"
+ ],
+ "code": {
+  "repo": "https://github.com/ari-holtzman/degen",
+  "commit": "0acfd2d0ba8484e24e9c5241f75f34be15ef2609",
+  "license": "GPL-3.0",
+  "files_read": [
+   {
+    "path": "gen.py",
+    "lines": 130
+   },
+   {
+    "path": "metrics/repetition.py",
+    "lines": 74
+   },
+   {
+    "path": "metrics/zipf.py",
+    "lines": 44
+   },
+   {
+    "path": "metrics/README.md",
+    "lines": 12
+   },
+   {
+    "path": "requirements.txt",
+    "lines": 5
+   },
+   {
+    "path": "README.md",
+    "lines": 72
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "gen.py beam search and Gumbel stochastic beam search (lines 178 to 354)",
+   "reason": "not on the reproduced path at express depth"
+  },
+  {
+   "path": "metrics/self_bleu.py, metrics/perplexity.py, metrics/distinct_n.py",
+   "reason": "not read yet; read before use"
+  },
+  {
+   "path": "encode_jsonl.py, filter_for_conditional.py, sort_jsonl_by_length.py, rebatch_inits_for_beamsearch.py, chunk4turk.py, from_jsonl.py, mturk_form.html",
+   "reason": "data prep and MTurk tooling, not read"
+  },
+  {
+   "path": "Appendix B example generations (pages 14 to 16), references (pages 11 to 12)",
+   "reason": "skimmed, nothing claimed from them"
+  }
+ ],
+ "open_questions": [
+  "Figure 9 caption defines a repetition as a phrase of at least 2 tokens repeated at least 3 times at the end; metrics/repetition.py counts a phrase of at least 3 tokens repeated at least 2 times (or any phrase repeated over 50 times). Which definition produced Table 1 is not stated.",
+  "Table 1 reports repetition in percent (greedy 73.66) while the Figure 9 axis labelled % runs 0 to 0.8, so the figure is in fractions.",
+  "gen.py recomputes the full context each step with no key-value cache; a reimplementation with Hugging Face generate should give the same distribution but this is unverified.",
+  "Table 1 uses GPT-2 Large with 5,000 conditional completions; whether the method ordering holds for GPT-2 small at about 50 completions per method is the open hypothesis."
+ ]
+}

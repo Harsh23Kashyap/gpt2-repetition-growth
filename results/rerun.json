@@ -1,0 +1,55 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment/.venv (uv.lock, torch 2.5.1), no rebuild; PYTHONDONTWRITEBYTECODE=1, python -B, fresh empty HF_HOME, HF offline, 4 torch threads as in the run",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /bin/sh ./validate/rerun.sh",
+  "python3 validate/validate_eval.py --compare results/rerun-1"
+ ],
+ "rerun_dir": "results/rerun-1",
+ "compared": [
+  "reinforce-all.jsonl per-document G",
+  "decode-greedy.jsonl repeating count",
+  "decode-pure.jsonl repeating count",
+  "decode-nucleus0.95.jsonl repeating count",
+  "decode-human.jsonl repeating count"
+ ],
+ "excluded_fields": [
+  "progress.jsonl timings",
+  "receipt seconds"
+ ],
+ "tolerances": {
+  "per-document G": "abs diff at most 0.0001 nats per token",
+  "greedy repeating count": "exact",
+  "sampled and human repeating counts": "exact expected; up to 2 of 30 accepted"
+ },
+ "matched": true,
+ "differences": [],
+ "detail": {
+  "max_abs_diff_G": 0.0,
+  "max_abs_diff_raw_curves": 0.0,
+  "growth_mean": [
+   1.3451173769427536,
+   1.3451173769427536
+  ],
+  "greedy_repeating": [
+   21,
+   21
+  ],
+  "greedy_identical_token_sequences": "30/30",
+  "pure_repeating": [
+   0,
+   0
+  ],
+  "pure_identical_token_sequences": "30/30",
+  "nucleus0.95_repeating": [
+   0,
+   0
+  ],
+  "nucleus0.95_identical_token_sequences": "30/30",
+  "human_repeating": [
+   0,
+   0
+  ],
+  "human_identical_token_sequences": "30/30"
+ }
+}

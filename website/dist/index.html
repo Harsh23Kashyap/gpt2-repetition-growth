@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Does a repeated phrase keep getting more likely?</title>
+  <meta name="description" content="A check of one claim from The Curious Case of Neural Text Degeneration: with GPT-2 small on WebText, does a segment become more likely with each earlier copy of itself?">
+  <script type="module" crossorigin src="/gpt2-repetition-growth/assets/main-CWEMlM6E.js"></script>
+  <link rel="stylesheet" crossorigin href="/gpt2-repetition-growth/assets/main-CZHvikAL.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">An independent study of The Curious Case of Neural Text Degeneration</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="split" aria-labelledby="question">
+        <div class="lead">
+          <h1 id="question">Does a repeated phrase keep getting more likely each time it repeats?</h1>
+          <h2 class="sub">What the paper showed</h2>
+          <p>Holtzman and colleagues showed that decoding GPT-2 by always taking the most likely next word makes text fall into loops, and that a repeated phrase gets more likely with each repetition. Sampling from the top of the distribution (nucleus sampling) avoids the loops.</p>
+          <h2 class="sub">Our extension: GPT-2 small, 30 WebText documents</h2>
+          <p class="finding" id="headline"></p>
+          <p id="control-line"></p>
+          <p><a class="action" href="#cases">Open the case viewer</a></p>
+        </div>
+        <figure class="sheet" aria-labelledby="example-cap">
+          <figcaption id="example-cap">One saved completion: greedy decoding, GPT-2 small, 100 tokens. Sentences that repeat an earlier sentence are marked.</figcaption>
+          <pre class="transcript" id="example"></pre>
+          <p class="note" id="example-note"></p>
+        </figure>
+      </section>
+
+      <section class="viewer" id="cases" aria-labelledby="cases-h">
+        <h2 id="cases-h">Case viewer: one document of the 30, GPT-2 small</h2>
+        <p class="intro">Pick a document from the evaluation cohort. The ladder shows how likely its 20-token segment is after 0 to 5 earlier copies of itself, against copies of other text from the same document. Then read what each decoder wrote and export the case record.</p>
+        <div class="controls">
+          <label for="case-select">Document (opening words of the human text)</label>
+          <select id="case-select"></select>
+        </div>
+        <div class="viewer-grid">
+          <div class="chart-panel">
+            <h3>Copy ladder for this document</h3>
+            <p class="note">Vertical axis: mean log probability per token of the segment (higher is more likely).</p>
+            <svg id="ladder" role="img" aria-labelledby="ladder-title ladder-desc" viewBox="0 0 520 300"><title id="ladder-title">Copy ladder</title><desc id="ladder-desc"></desc></svg>
+            <p class="legend"><span class="key key-repeat"></span>copies of the segment <span class="key key-control"></span>copies of other text <span class="key key-mean"></span>mean of 30</p>
+            <div class="play-row">
+              <button id="play" type="button">Play</button>
+              <span id="playstate" aria-live="polite">paused</span>
+            </div>
+          </div>
+          <div class="facts-panel">
+            <h3>Growth for this document</h3>
+            <dl class="facts">
+              <div><dt>Growth from 1 to 5 copies, beyond the control</dt><dd id="case-growth"></dd></div>
+              <div><dt>Mean over 30 documents</dt><dd id="cohort-growth"></dd></div>
+            </dl>
+            <h3>Compare with the 30-document mean</h3>
+            <div class="scroll-region" tabindex="0" role="region" aria-label="Log probability by number of copies">
+              <table id="compare">
+                <caption>Mean log probability per token of the segment</caption>
+                <thead><tr><th scope="col">Earlier copies</th><th scope="col">This document, segment</th><th scope="col">This document, other text</th><th scope="col">Mean of 30, segment</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="completions">
+          <h3>What each decoder wrote after this document's opening</h3>
+          <fieldset class="methods">
+            <legend>Decoder</legend>
+            <label><input type="radio" name="method" value="greedy" checked> Greedy</label>
+            <label><input type="radio" name="method" value="pure"> Pure sampling</label>
+            <label><input type="radio" name="method" value="nucleus0.95"> Nucleus, p 0.95</label>
+            <label><input type="radio" name="method" value="human"> Human text</label>
+          </fieldset>
+          <p id="loop-flag"></p>
+          <pre class="transcript" id="completion"></pre>
+          <p class="note">Email addresses that the model wrote are shown as [email removed]. The scores and loop flags come from the original tokens, so the removal does not change them.</p>
+        </div>
+        <div class="export-row">
+          <button id="export" type="button">Export case record (JSON)</button>
+          <p class="note">The record carries the data hash and claim ids. <code>python3 website/tools/check_export.py record.json</code> checks it against the bundled data.</p>
+        </div>
+      </section>
+
+      <section class="more" aria-labelledby="more-h">
+        <h2 id="more-h">Details</h2>
+        <details>
+          <summary>The paper: what it set out to do and how</summary>
+          <p>The paper asks why text from a strong language model turns bland and repetitive when decoded for high likelihood. It compares greedy decoding, beam search, pure sampling, top-k sampling and its proposal, nucleus sampling, which samples only from the smallest set of words whose probabilities add up to p. It measures repetition, perplexity, vocabulary spread and human judgments on WebText continuations from GPT-2 Large.</p>
+        </details>
+        <details>
+          <summary>Reproduction: our repetition counts on GPT-2 small beside the paper's on GPT-2 Large</summary>
+          <p id="repro"></p>
+          <p id="baseline-note"></p>
+        </details>
+        <details>
+          <summary>Our extension: copy growth against a matched control</summary>
+          <p>For each document we took a 20-token human segment S and a different 20-token segment from the same document. We measured how likely GPT-2 small finds S after the document's opening followed by 0 to 5 copies of S, and after the same opening followed by 0 to 5 copies of the other segment, so both prompts have the same length. Growth for one document is the gap at 5 copies minus the gap at 1 copy, so a single act of copying does not count as growth.</p>
+          <p id="ext-result"></p>
+          <p id="ext-target"></p>
+          <p id="ext-single"></p>
+        </details>
+        <details>
+          <summary>What the case viewer does</summary>
+          <p>It shows the saved results for one document at a time: the copy ladder, the growth value, the four saved completions and whether each ended in a loop under the paper's repetition rule. Nothing is computed live from a model. The export is a JSON record of the shown values with the data hash, which the bundled checker compares back to the data file.</p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <p id="limits"></p>
+          <p id="validation"></p>
+          <p id="rerun"></p>
+          <p>Before display, email addresses in the decoded completions are replaced with [email removed], because sampled model text can reproduce addresses from its training data. The saved token ids in the results are unchanged, and every score and loop flag on this page is computed from them.</p>
+        </details>
+        <details>
+          <summary>Evidence: every claim on this page</summary>
+          <ul id="claims-list" class="claims"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul class="sources">
+            <li>Holtzman, Buys, Du, Forbes and Choi, The Curious Case of Neural Text Degeneration, ICLR 2020: <a href="https://arxiv.org/abs/1904.09751">arXiv 1904.09751</a>.</li>
+            <li>Paper code: <a href="https://github.com/ari-holtzman/degen">degen repository</a>, commit 0acfd2d, GPL-3.0. Its repetition rule was reimplemented, not copied.</li>
+            <li>Human text: <a href="https://github.com/openai/gpt-2-output-dataset">GPT-2 output dataset</a>, WebText test split, MIT.</li>
+            <li>Model: <a href="https://huggingface.co/openai-community/gpt2">GPT-2 small</a>, MIT.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of The Curious Case of Neural Text Degeneration; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/gpt2-repetition-growth">Source and supplied research evidence</a></p></body>
+</html>

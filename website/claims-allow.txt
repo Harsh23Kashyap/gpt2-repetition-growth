@@ -1,0 +1,4 @@
+# Structural numbers: arXiv identifier, conference year, license version
+1904.09751
+2020
+3.0

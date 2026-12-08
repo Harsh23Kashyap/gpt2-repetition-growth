@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["degeneration-viewer"],
+  "steps": [
+    {"name": "select a second document", "actions": [{"select": ["#case-select", "webtext-test-1001"]}], "expect": [{"text": ["#case-growth", "1\\.796 nats"]}]},
+    {"name": "read the nucleus completion", "actions": [{"click": "input[value='nucleus0.95']"}], "expect": [{"text": ["#loop-flag", "Nucleus, p 0\\.95"]}]},
+    {"name": "compare table has six rows", "actions": [], "expect": [{"count": ["#compare tbody tr", 6]}]},
+    {"name": "open methods and limits", "actions": [{"click": "details:nth-of-type(5) summary"}], "expect": [{"visible": "#limits"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 6
+}

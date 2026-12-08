@@ -1,0 +1,9 @@
+{
+ "slug": "gpt2-repetition-growth",
+ "institution": "University of Chicago",
+ "area": "natural language generation: decoding and repetition",
+ "accent": "#155540",
+ "type_pairing": "American Typewriter headings / Charter text / Menlo figures",
+ "archetype": "transcript split: question and paper result left, one real greedy completion with its loop marked right",
+ "signature": "copy ladder: log probability of one 20-token segment after 0 to 5 earlier copies, stepped against a flat control line"
+}

@@ -1,0 +1,17 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_stage.py eval",
+ "started": "2026-12-05T16:11:21+0530",
+ "finished": "2026-12-05T16:37:18+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/eval/reinforce-all.jsonl",
+  "results/eval/decode-greedy.jsonl",
+  "results/eval/decode-pure.jsonl",
+  "results/eval/decode-nucleus0.95.jsonl",
+  "results/eval/decode-human.jsonl",
+  "results/eval/progress.jsonl",
+  "results/eval-summary.json"
+ ],
+ "receipts": 5
+}

@@ -1,0 +1,352 @@
+{
+ "validator": "validate/validate_eval.py",
+ "inputs": {
+  "results/eval/reinforce-all.jsonl": "dbd7288f4b3279811778d6b2dc716578669436b82a1cc7027e0c526615ac0a7b",
+  "results/eval/decode-greedy.jsonl": "690bd44b6d14c2c78e02e8680f630520ad1336ae329d036cad681b71d4c7294b",
+  "results/eval/decode-pure.jsonl": "66b36c1938e2195b7642244fdd1adb8d6dbe0191c59d7bad1faeac3a900f3a8c",
+  "results/eval/decode-nucleus0.95.jsonl": "87423d1be0827e396a541f1a3521920d620e19a13e2f4f9ee14ff556ee4e0df9",
+  "results/eval/decode-human.jsonl": "97325dc6d494b3c0bb0f7543278e558502dad1eb797dd1d6671599ac62d7de85",
+  "results/eval-summary.json": "d06f9e8b5268fcbf7375ed6ceed245bbb3cb549e174c1b88e84a650f22dfa2b6"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort size is 30 in every file",
+   "ok": true,
+   "detail": "{'reinforce-all.jsonl': 30, 'decode-greedy.jsonl': 30, 'decode-pure.jsonl': 30, 'decode-nucleus0.95.jsonl': 30, 'decode-human.jsonl': 30}"
+  },
+  {
+   "name": "same document lines in the same order in every file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "lines strictly increasing (file order, no duplicates)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort starts at line 1000 and has no development-slice line (0 to 22)",
+   "ok": true,
+   "detail": "first [1000], min 1000"
+  },
+  {
+   "name": "6 repeat and 6 control values per document",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: repeat_0 equals control_0 (same input)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all mean log probs finite and at most 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "greedy: method field",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "greedy: 1 to 100 tokens per completion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "greedy: one log prob per generated token, each at most 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "greedy: stored repetition flags equal the paper rule recomputed",
+   "ok": true,
+   "detail": "mismatched lines []"
+  },
+  {
+   "name": "pure: method field",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pure: 1 to 100 tokens per completion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pure: one log prob per generated token, each at most 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pure: stored repetition flags equal the paper rule recomputed",
+   "ok": true,
+   "detail": "mismatched lines []"
+  },
+  {
+   "name": "nucleus0.95: method field",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nucleus0.95: 1 to 100 tokens per completion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nucleus0.95: one log prob per generated token, each at most 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nucleus0.95: stored repetition flags equal the paper rule recomputed",
+   "ok": true,
+   "detail": "mismatched lines []"
+  },
+  {
+   "name": "human: method field",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "human: 1 to 100 tokens per completion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "human: logps null, 40 to 100 tokens each (usable rule: at least 40 after the context)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "human: stored repetition flags equal the paper rule recomputed",
+   "ok": true,
+   "detail": "mismatched lines []"
+  },
+  {
+   "name": "reported growth_mean recomputed",
+   "ok": true,
+   "detail": "1.345117 vs 1.3451"
+  },
+  {
+   "name": "reported growth_sd recomputed",
+   "ok": true,
+   "detail": "0.472693 vs 0.4727"
+  },
+  {
+   "name": "reported delta_mean recomputed",
+   "ok": true,
+   "detail": "3.799427 vs 3.7994"
+  },
+  {
+   "name": "reported delta_sd recomputed",
+   "ok": true,
+   "detail": "1.296389 vs 1.2964"
+  },
+  {
+   "name": "reported growth 95% interval recomputed",
+   "ok": true,
+   "detail": "[1.176, 1.5143] vs [1.176, 1.5143]"
+  },
+  {
+   "name": "reported count n recomputed",
+   "ok": true,
+   "detail": "30 vs 30"
+  },
+  {
+   "name": "reported count growth_positive recomputed",
+   "ok": true,
+   "detail": "29 vs 29"
+  },
+  {
+   "name": "reported count delta_positive recomputed",
+   "ok": true,
+   "detail": "30 vs 30"
+  },
+  {
+   "name": "reported count monotone_r1_to_r5 recomputed",
+   "ok": true,
+   "detail": "30 vs 30"
+  },
+  {
+   "name": "reported mean_repeat_by_r recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reported mean_control_by_r recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "greedy: reported repeating count and n recomputed",
+   "ok": true,
+   "detail": "21/30 vs 21/30"
+  },
+  {
+   "name": "greedy: reported Wilson interval and mean length recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pure: reported repeating count and n recomputed",
+   "ok": true,
+   "detail": "0/30 vs 0/30"
+  },
+  {
+   "name": "pure: reported Wilson interval and mean length recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nucleus0.95: reported repeating count and n recomputed",
+   "ok": true,
+   "detail": "0/30 vs 0/30"
+  },
+  {
+   "name": "nucleus0.95: reported Wilson interval and mean length recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "human: reported repeating count and n recomputed",
+   "ok": true,
+   "detail": "0/30 vs 0/30"
+  },
+  {
+   "name": "human: reported Wilson interval and mean length recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sign test p below 0.05 with at least 21 of 30 positive (PROTOCOL floor)",
+   "ok": true,
+   "detail": "p 5.77e-08"
+  },
+  {
+   "name": "receipt reinforce-all.jsonl: exit 0, start 1000, n 30, data and model sha256 as in PROTOCOL.md",
+   "ok": true
+  },
+  {
+   "name": "receipt decode-greedy.jsonl: exit 0, start 1000, n 30, data and model sha256 as in PROTOCOL.md",
+   "ok": true
+  },
+  {
+   "name": "receipt decode-pure.jsonl: exit 0, start 1000, n 30, data and model sha256 as in PROTOCOL.md",
+   "ok": true
+  },
+  {
+   "name": "receipt decode-nucleus0.95.jsonl: exit 0, start 1000, n 30, data and model sha256 as in PROTOCOL.md",
+   "ok": true
+  },
+  {
+   "name": "receipt decode-human.jsonl: exit 0, start 1000, n 30, data and model sha256 as in PROTOCOL.md",
+   "ok": true
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two documents",
+   "rejected": true,
+   "detail": "same document lines in the same order in every file; lines strictly increasing (file order, no duplicates); cohort starts at line 1000 and has no development-slice line (0 to 22)"
+  },
+  {
+   "name": "change one repeat_5 score by 0.5",
+   "rejected": true,
+   "detail": "reported growth_mean recomputed; reported growth_sd recomputed; reported delta_mean recomputed"
+  },
+  {
+   "name": "replace a cohort document with a development-slice line",
+   "rejected": true,
+   "detail": "lines strictly increasing (file order, no duplicates); cohort starts at line 1000 and has no development-slice line (0 to 22)"
+  },
+  {
+   "name": "drop one document",
+   "rejected": true,
+   "detail": "cohort size is 30 in every file; reported growth_mean recomputed; reported growth_sd recomputed"
+  },
+  {
+   "name": "flip one greedy repetition label",
+   "rejected": true,
+   "detail": "greedy: stored repetition flags equal the paper rule recomputed"
+  },
+  {
+   "name": "swap repeat_1 and repeat_5 in one document",
+   "rejected": true,
+   "detail": "reported growth_mean recomputed; reported growth_sd recomputed; reported delta_mean recomputed"
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 1.3451173769427536,
+  "n": 30,
+  "growth_mean": 1.3451173769427536,
+  "growth_sd": 0.4726931262571465,
+  "growth_ci95": [
+   1.1759663140973515,
+   1.5142684397881556
+  ],
+  "growth_positive": 29,
+  "growth_sign_test_p": 5.774199962615967e-08,
+  "delta_mean": 3.7994265070107596,
+  "delta_sd": 1.296389076645648,
+  "delta_positive": 30,
+  "monotone_r1_to_r5": 30,
+  "mean_repeat_by_r": [
+   -3.693098912080632,
+   -1.3222151896228267,
+   -0.4269169258055323,
+   -0.18068354155934988,
+   -0.09646074663055819,
+   -0.07035688913989967
+  ],
+  "mean_control_by_r": [
+   -3.693098912080632,
+   -3.7765243196908327,
+   -3.6304124873869563,
+   -3.7143237883750326,
+   -3.8157608945258654,
+   -3.8697833961506594
+  ],
+  "target_met": true,
+  "repetition": {
+   "greedy": {
+    "n": 30,
+    "repeating": 21,
+    "wilson95": [
+     0.5212387898833981,
+     0.8333543735604105
+    ],
+    "mean_len": 96.7
+   },
+   "pure": {
+    "n": 30,
+    "repeating": 0,
+    "wilson95": [
+     -1.3877787807814457e-17,
+     0.113517091390478
+    ],
+    "mean_len": 90.63333333333334
+   },
+   "nucleus0.95": {
+    "n": 30,
+    "repeating": 0,
+    "wilson95": [
+     -1.3877787807814457e-17,
+     0.113517091390478
+    ],
+    "mean_len": 92.23333333333333
+   },
+   "human": {
+    "n": 30,
+    "repeating": 0,
+    "wilson95": [
+     -1.3877787807814457e-17,
+     0.113517091390478
+    ],
+    "mean_len": 99.43333333333334
+   }
+  }
+ }
+}

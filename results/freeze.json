@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-05T16:10:15+0530",
+ "files": {
+  "AMENDMENT-1.md": "f3289497a574ddcc17ccb300640814e89db04436a2354122cdf837bba4e9c90b",
+  "PROTOCOL.md": "b7a5917c187426f3e0e952d2897e5e2bebd5f58fdcf588e22a9122f37f993860",
+  "environment/pyproject.toml": "eadb64aad8aa9c514f8fd971a13f6a392585f8d9f9d0e436dfbeeb7282be8d85",
+  "environment/uv.lock": "ef12079cac850def425ebcd98f41296e767b0f9af9ab19cfa865d5b6eeab1d58",
+  "scripts/generate.py": "c8b8bf6dc45fda3d96b4ca0a4c22fb73da81b12afe11bd1360c0505458713f47",
+  "scripts/run_stage.py": "16baa8b9048afcb37b4ef2273634e50b7eadb1eb24f5622b3d5ef5fac82abb2c",
+  "scripts/summarize.py": "e6fac1fbe15b0498cee829f04514ecea28074911d24458a9202bb3e70fed9bb6",
+  "src/degen_lib.py": "0ab226cae3f3989b4a799190fd261f21362ea849abb6b7903c73065a477d9a7e",
+  "tests/test_degen.py": "d5150ab8bbc3a90a02232cf574967b96f858ad60fbf8b0980cbc92da989dad81"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "repetition": {
+  "greedy": {
+   "n": 30,
+   "repeating": 21,
+   "fraction": 0.7,
+   "wilson95": [
+    0.5212,
+    0.8334
+   ],
+   "mean_len": 96.7
+  },
+  "human": {
+   "n": 30,
+   "repeating": 0,
+   "fraction": 0.0,
+   "wilson95": [
+    -0.0,
+    0.1135
+   ],
+   "mean_len": 99.4
+  },
+  "nucleus0.95": {
+   "n": 30,
+   "repeating": 0,
+   "fraction": 0.0,
+   "wilson95": [
+    -0.0,
+    0.1135
+   ],
+   "mean_len": 92.2
+  },
+  "pure": {
+   "n": 30,
+   "repeating": 0,
+   "fraction": 0.0,
+   "wilson95": [
+    -0.0,
+    0.1135
+   ],
+   "mean_len": 90.6
+  }
+ },
+ "reinforce": {
+  "n": 30,
+  "mean_repeat_by_r": [
+   -3.6931,
+   -1.3222,
+   -0.4269,
+   -0.1807,
+   -0.0965,
+   -0.0704
+  ],
+  "mean_control_by_r": [
+   -3.6931,
+   -3.7765,
+   -3.6304,
+   -3.7143,
+   -3.8158,
+   -3.8698
+  ],
+  "delta_mean": 3.7994,
+  "delta_sd": 1.2964,
+  "delta_ci95": [
+   3.3355,
+   4.2633
+  ],
+  "delta_positive": 30,
+  "rise_mean": 3.6227,
+  "growth_mean": 1.3451,
+  "growth_sd": 0.4727,
+  "growth_ci95": [
+   1.176,
+   1.5143
+  ],
+  "growth_positive": 29,
+  "growth_sign_test_p": 0.0,
+  "monotone_r1_to_r5": 30
+ }
+}

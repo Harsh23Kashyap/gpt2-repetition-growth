@@ -1,0 +1,6 @@
+{"docs": 30, "out": "./results/rerun-1/reinforce-all.jsonl"}
+{"docs": 30, "out": "./results/rerun-1/decode-greedy.jsonl"}
+{"docs": 30, "out": "./results/rerun-1/decode-pure.jsonl"}
+{"docs": 30, "out": "./results/rerun-1/decode-nucleus0.95.jsonl"}
+{"docs": 30, "out": "./results/rerun-1/decode-human.jsonl"}
+RERUN_DONE

@@ -1,0 +1,13 @@
+[project]
+name = "degeneration-repro"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "torch==2.5.1",
+  "transformers==4.46.3",
+  "safetensors==0.4.5",
+  "huggingface_hub==0.26.2",
+  "numpy==1.26.4",
+  "scipy==1.13.1",
+  "pytest==8.3.3",
+]
